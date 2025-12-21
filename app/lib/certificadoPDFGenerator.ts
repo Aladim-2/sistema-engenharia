@@ -121,3 +121,4 @@ export function gerarCertificadoPDF(certificado: CertificadoData, usuario: strin
 
 
 
+

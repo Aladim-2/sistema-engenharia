@@ -211,3 +211,4 @@ export function EtapaImpacto({ aditivo, onUpdate }: EtapaImpactoProps) {
 
 
 
+
