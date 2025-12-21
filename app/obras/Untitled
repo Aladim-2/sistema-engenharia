@@ -1,0 +1,6 @@
+import Link from 'next/link';
+<Link href="/obras/nova">
+  <button className="btn-primary">
+    + Nova Obra
+  </button>
+</Link>
