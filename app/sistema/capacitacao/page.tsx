@@ -13,6 +13,7 @@ import {
   MaterialCapacitacao,
 } from '../../lib/services/capacitacaoService'
 import { gerarCertificadoPDF } from '../../lib/certificadoPDFGenerator'
+import { registrarDocumentoExpedido } from '../../lib/services/caixaSaidaService'
 
 export default function Capacitacao() {
   const { profile } = useProfile()

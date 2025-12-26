@@ -224,7 +224,7 @@ export async function parseBudgetPdf(file: File): Promise<BudgetRow[]> {
     }
     
     // Usa a versão legacy do PDF.js para melhor compatibilidade com Next.js
-    const pdfjs = await import('pdfjs-dist/legacy/build/pdf')
+    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
     
     if (!pdfjs || !(pdfjs as any).GlobalWorkerOptions) {
       throw new Error('PDF.js não inicializado (import inválido).')

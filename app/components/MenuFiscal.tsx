@@ -18,6 +18,7 @@ export default function MenuFiscal() {
     { label: 'Vistorias', href: '/vistorias' },
     { label: 'Recebimento da Obra', href: '/recebimento' },
     { label: 'Relatórios Fiscais', href: '/relatorios-fiscais' },
+    { label: 'Limite de Crédito', href: '/credito/limite' },
   ]
 
   const itemStyle = (isActive: boolean) => ({

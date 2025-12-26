@@ -65,7 +65,7 @@ export function listarMateriais(filtros?: {
 
 // Adicionar material
 export function adicionarMaterial(
-  material: Omit<MaterialCapacitacao, 'id' | 'dataCriacao' | 'dataAtualizacao'>,
+  material: Omit<MaterialCapacitacao, 'id' | 'dataCriacao' | 'dataAtualizacao' | 'criadoPor'>,
   usuario: string,
   ip?: string
 ): MaterialCapacitacao {

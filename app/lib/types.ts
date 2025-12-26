@@ -10,7 +10,7 @@ export type DocumentType =
   | 'PORTARIA_FISCAL'
   | 'CONTRATO'
   | 'TR_PROJETO'
-export type DocumentStatus = 'pendente' | 'enviado' | 'validado'
+export type DocumentStatus = 'pendente' | 'enviado' | 'validado' | 'rejeitado'
 export type MeasurementType = 'unica' | 'parcial'
 export type Discipline = 'civil' | 'eletrica' | 'mecanica' | 'hidraulica' | 'telecom' | 'outras'
 
@@ -20,6 +20,8 @@ export interface Work {
   unidade: string
   local: string
   endereco?: string
+  gestor?: string
+  fiscal?: string
   disciplinas: Discipline[]
   dataInicioPrevista?: string
   dataTerminoPrevista?: string
@@ -30,6 +32,7 @@ export interface Work {
   dataRegistroCoordenada?: string
   estruturaFinanceira?: string
   estruturaTecnica?: string
+  facts?: WorkFacts
   status: WorkStatus
   createdAt: string
   updatedAt: string
@@ -83,7 +86,7 @@ export interface WorkFacts {
 
 // Diário de Obra
 export type DiarioTipo = 'diario' | 'semanal' | 'mensal'
-export type DiarioStatus = 'rascunho' | 'oficializado' | 'retificado' | 'validado' | 'homologado'
+export type DiarioStatus = 'rascunho' | 'oficializado' | 'retificado' | 'validado' | 'homologado' | 'assinado'
 export type PeriodoDiario = 'manha' | 'tarde' | 'integral'
 export type SituacaoObra = 'normal' | 'paralisada' | 'suspensa' | 'concluida'
 
@@ -114,6 +117,7 @@ export interface DiarioObra {
   servicosExecutados: string
   quantitativosRelevantes?: string
   frentesTrabalho?: string
+  localFrenteServico?: string // Mantido para compatibilidade (PDFs antigos)
   equipamentosUtilizados?: string
   materiaisEmpregados?: string
   
@@ -169,6 +173,9 @@ export interface DiarioObra {
   houveNC?: boolean // Mantido para compatibilidade
   ncId?: string // Mantido para compatibilidade
   
+  // Campos extras/legados usados por alguns geradores/relatórios
+  [key: string]: any
+
   // Metadados
   status: DiarioStatus
   createdAt: string
@@ -236,6 +243,8 @@ export interface Medicao {
   // Medição Física
   itens: ItemMedicao[]
   observacoesTecnicasFiscal?: string
+  modoMedicao?: 'analitico' | 'sintetico'
+  formaCalculo?: 'percentual' | 'fixo'
   
   // Cabeçalho do Orçamento (Valores Contratuais - Obrigatórios)
   orcamento?: {

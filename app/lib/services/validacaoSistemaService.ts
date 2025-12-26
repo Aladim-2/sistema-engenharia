@@ -58,6 +58,7 @@ const rotasMenu = [
   // ADMINISTRATIVO E LEGAL
   { rota: '/administrativo/medicao-pagamento', nome: 'Medição & Pagamentos', categoria: 'ADMINISTRATIVO' },
   { rota: '/administrativo/ranfs-recom', nome: 'RANFS & ReCOM', categoria: 'ADMINISTRATIVO' },
+  { rota: '/credito/limite', nome: 'Limite de Crédito', categoria: 'ADMINISTRATIVO' },
   { rota: '/administrativo/custo-roi', nome: 'Custo & ROI', categoria: 'ADMINISTRATIVO' },
   { rota: '/administrativo/relatorios', nome: 'Relatórios', categoria: 'ADMINISTRATIVO' },
   { rota: '/administrativo/base-legal', nome: 'Base Legal', categoria: 'ADMINISTRATIVO' },

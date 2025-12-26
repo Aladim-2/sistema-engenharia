@@ -57,6 +57,76 @@ export default function Obras() {
   // Estado para atualizar lista após exclusão
   const [refreshKey, setRefreshKey] = useState(0)
 
+  const coerceToWork = (obra: Obra): Work => {
+    const now = new Date().toISOString()
+    return {
+      id: obra.id,
+      nome: obra.nome,
+      unidade: obra.unidade,
+      local: obra.local,
+      disciplinas: [],
+      tipoMedicao: 'unica',
+      status: 'rascunho',
+      gestor: obra.gestor,
+      fiscal: obra.fiscal,
+      createdAt: now,
+      updatedAt: now,
+    }
+  }
+
+  const handleContextMenu = (e: any, obraId: string) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setContextMenu({ x: e.clientX, y: e.clientY, obraId })
+  }
+
+  const handleOpenDeleteModal = (obraId: string) => {
+    const stored = getWork(obraId)
+    const fallback = todasObras.find((o) => o.id === obraId)
+    const obra = stored || (fallback ? coerceToWork(fallback) : null)
+    if (!obra) return
+
+    const canDelete = canDeleteWork(obraId)
+    setDeleteModal({ obra, canDelete })
+  }
+
+  const handleConfirmDelete = () => {
+    if (!deleteModal) return
+    const obraId = deleteModal.obra.id
+
+    if (deleteModal.canDelete) {
+      deleteWork(obraId)
+      saveAuditLog({
+        id: `audit-${Date.now()}-${Math.random()}`,
+        userId: currentProfile,
+        userProfile: currentProfile as 'gestor' | 'fiscal',
+        action: 'exclusao',
+        entityType: 'obra',
+        entityId: obraId,
+        entityName: deleteModal.obra.nome,
+        details: 'Exclusão definitiva da obra',
+        timestamp: new Date().toISOString(),
+      })
+    } else {
+      archiveWork(obraId)
+      saveAuditLog({
+        id: `audit-${Date.now()}-${Math.random()}`,
+        userId: currentProfile,
+        userProfile: currentProfile as 'gestor' | 'fiscal',
+        action: 'arquivamento',
+        entityType: 'obra',
+        entityId: obraId,
+        entityName: deleteModal.obra.nome,
+        details: 'Arquivamento da obra (preservação de dados)',
+        timestamp: new Date().toISOString(),
+      })
+    }
+
+    setDeleteModal(null)
+    setContextMenu(null)
+    setRefreshKey((k) => k + 1)
+  }
+
   // Dados de exemplo - Obras completas
   const todasObras: Obra[] = [
     {

@@ -5,8 +5,8 @@ import { useProfile } from '../../contexts/ProfileContext'
 import { useState, useEffect } from 'react'
 import { getAllWorks } from '../../lib/storage'
 import { Work } from '../../lib/types'
-import PlanilhaImport from '../../components/PlanilhaImport'
-import { ItemMedicao, OrcamentoBDI } from '../../lib/types'
+import PlanilhaImport, { OrcamentoBDI } from '../../components/PlanilhaImport'
+import { ItemMedicao } from '../../lib/types'
 
 export default function MedicaoPagamentoAdministrativo() {
   const { profile } = useProfile()
