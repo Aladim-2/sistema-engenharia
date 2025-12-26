@@ -4,7 +4,7 @@ export interface AuditLog {
   id: string
   userId: string
   userProfile: 'gestor' | 'fiscal'
-  action: 'exclusao' | 'arquivamento' | 'criacao' | 'edicao' | 'validacao' | 'homologacao'
+  action: 'exclusao' | 'arquivamento' | 'criacao' | 'edicao' | 'validacao' | 'homologacao' | 'visualizacao'
   entityType: 'obra' | 'documento' | 'diario' | 'medicao' | 'nc'
   entityId: string
   entityName?: string

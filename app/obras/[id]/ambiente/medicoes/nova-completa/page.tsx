@@ -112,29 +112,6 @@ export default function NovaMedicaoCompletaPage() {
     },
   })
 
-  if (!obra) {
-    return (
-      <LayoutComMenu>
-        <main
-          style={{
-            flex: 1,
-            padding: '32px',
-            backgroundColor: '#0f172a',
-            color: '#e5e7eb',
-            fontFamily: 'Arial, sans-serif',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <div style={{ textAlign: 'center' }}>
-            <h1 style={{ fontSize: '24px', marginBottom: '16px' }}>Obra não encontrada</h1>
-          </div>
-        </main>
-      </LayoutComMenu>
-    )
-  }
-
   // Verificar se pode criar nova medição
   const podeCriarMedicao = statusContrato === 'vigente'
   
@@ -166,6 +143,9 @@ export default function NovaMedicaoCompletaPage() {
   
   const validacaoContratual = validarValoresContratuais()
   const valoresContratuaisDefinidos = validacaoContratual.valido
+  const inconformidadeLegal =
+    !validacaoContratual.valido &&
+    (validacaoContratual.mensagem?.toLowerCase().includes('inconsistente') ?? false)
   
   // Função para calcular BDI quando valores são inseridos
   const calcularBDI = (valorSemBDI: number, percentual: number) => {
@@ -462,7 +442,7 @@ export default function NovaMedicaoCompletaPage() {
       userId: currentProfile,
       userProfile: currentProfile as 'gestor' | 'fiscal',
       action: 'criacao',
-      entityType: 'planilha',
+      entityType: 'documento',
       entityId: `planilha-${Date.now()}`,
       entityName: 'Importação de Planilha',
       details: `${itensImportados.length} itens importados`,
@@ -481,7 +461,7 @@ export default function NovaMedicaoCompletaPage() {
           }
           
           // Se o valor é string, valida e converte para número
-          let valorNumerico = value
+          let valorNumerico: number
           if (typeof value === 'string') {
             // Valida entrada numérica
             if (!validarEntradaNumerica(value)) {
@@ -489,6 +469,8 @@ export default function NovaMedicaoCompletaPage() {
             }
             // Converte string para número
             valorNumerico = stringParaNumero(value)
+          } else {
+            valorNumerico = value
           }
           
           // Validações específicas por campo
@@ -2736,6 +2718,31 @@ export default function NovaMedicaoCompletaPage() {
       ),
     },
   ]
+
+  // Importante: este retorno fica no final para não quebrar a regra de hooks do React.
+  if (!obra) {
+    return (
+      <LayoutComMenu>
+        <main
+          style={{
+            flex: 1,
+            padding: '32px',
+            backgroundColor: '#0f172a',
+            color: '#e5e7eb',
+            fontFamily: 'Arial, sans-serif',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minHeight: '100vh',
+          }}
+        >
+          <div style={{ textAlign: 'center' }}>
+            <h1 style={{ fontSize: '24px', marginBottom: '16px' }}>Obra não encontrada</h1>
+          </div>
+        </main>
+      </LayoutComMenu>
+    )
+  }
 
   return (
     <LayoutComMenu>

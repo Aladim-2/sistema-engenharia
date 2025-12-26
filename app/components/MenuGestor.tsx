@@ -49,6 +49,7 @@ export default function MenuGestor() {
       items: [
         { label: 'Medição & Pagamentos', href: '/administrativo/medicao-pagamento', icon: '📏' },
         { label: 'RANFS & ReCOM', href: '/administrativo/ranfs-recom', icon: '📝' },
+        { label: 'Limite de Crédito', href: '/credito/limite', icon: '💳' },
         { label: 'Custo & ROI', href: '/administrativo/custo-roi', icon: '📊' },
         { label: 'Relatórios', href: '/administrativo/relatorios', icon: '📈' },
         { label: 'Base Legal', href: '/administrativo/base-legal', icon: '⚖️' },

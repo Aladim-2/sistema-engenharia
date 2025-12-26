@@ -27,8 +27,8 @@ export interface ExtractedPortariaData {
 export async function extractPortariaData(file: File): Promise<ExtractedPortariaData> {
   try {
     // Importa PDF.js dinamicamente
-    const pdfjsLib = await import('pdfjs-dist/legacy/build/pdf')
-    const pdfjs = pdfjsLib.default || pdfjsLib
+    const pdfjsLib = await import('pdfjs-dist/legacy/build/pdf.mjs')
+    const pdfjs: any = pdfjsLib as any
     
     // Configura worker se necessário
     if (pdfjs.GlobalWorkerOptions && !pdfjs.GlobalWorkerOptions.workerSrc) {

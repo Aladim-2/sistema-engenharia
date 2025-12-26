@@ -56,7 +56,7 @@ export default function CaixaSaida() {
       const blob = new Blob(['Conteúdo do documento'], { type: 'application/pdf' })
       const file = new File([blob], documento.nome, { type: 'application/pdf' })
 
-      const resultado = await enviarParaGoogleDrive(file, documentoId, profile || 'usuario')
+      const resultado = await enviarParaGoogleDrive(documentoId, file, profile || 'usuario')
       
       if (resultado.success) {
         alert('✅ Documento enviado para Google Drive com sucesso!')
